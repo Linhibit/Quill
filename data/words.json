@@ -1,0 +1,92 @@
+[
+  {
+    "word": "ephemeral",
+    "phonetic": "/ɪˈfem(ə)rəl/",
+    "partOfSpeech": "adj.",
+    "definitionCn": "短暂的；转瞬即逝的",
+    "definitionEn": "Lasting for only a very short time.",
+    "exampleEn": "The beauty of the cherry blossoms is ephemeral, lasting only a few days.",
+    "exampleCn": "樱花之美转瞬即逝，只持续几天。"
+  },
+  {
+    "word": "horizon",
+    "phonetic": "/həˈraɪzn/",
+    "partOfSpeech": "n.",
+    "definitionCn": "地平线；（知识、经验的）范围，眼界",
+    "definitionEn": "The line where the earth's surface and the sky appear to meet.",
+    "exampleEn": "The sun sank slowly below the horizon.",
+    "exampleCn": "太阳缓缓沉入地平线以下。"
+  },
+  {
+    "word": "luminous",
+    "phonetic": "/ˈluːmɪnəs/",
+    "partOfSpeech": "adj.",
+    "definitionCn": "发光的；明亮的",
+    "definitionEn": "Giving off light; bright or shining.",
+    "exampleEn": "The luminous dial of the watch glowed in the dark.",
+    "exampleCn": "手表的夜光表盘在黑暗中发亮。"
+  },
+  {
+    "word": "meticulous",
+    "phonetic": "/məˈtɪkjələs/",
+    "partOfSpeech": "adj.",
+    "definitionCn": "一丝不苟的；极其仔细的",
+    "definitionEn": "Very careful and paying great attention to detail.",
+    "exampleEn": "She kept meticulous notes of every experiment.",
+    "exampleCn": "她为每次实验都做了极其细致的记录。"
+  },
+  {
+    "word": "resilience",
+    "phonetic": "/rɪˈzɪliəns/",
+    "partOfSpeech": "n.",
+    "definitionCn": "韧性；恢复力；适应力",
+    "definitionEn": "The ability to recover quickly from difficulties.",
+    "exampleEn": "Her resilience helped her rebuild her life after the flood.",
+    "exampleCn": "她的韧性帮助她在洪水之后重建了生活。"
+  },
+  {
+    "word": "serendipity",
+    "phonetic": "/ˌserənˈdɪpəti/",
+    "partOfSpeech": "n.",
+    "definitionCn": "机缘巧合；意外发现美好事物的运气",
+    "definitionEn": "The fact of finding interesting or valuable things by chance.",
+    "exampleEn": "Meeting my mentor was pure serendipity.",
+    "exampleCn": "遇见我的导师纯属机缘巧合。"
+  },
+  {
+    "word": "subtle",
+    "phonetic": "/ˈsʌtl/",
+    "partOfSpeech": "adj.",
+    "definitionCn": "微妙的；不易察觉的；细微的",
+    "definitionEn": "Not obvious, and therefore difficult to notice.",
+    "exampleEn": "There was a subtle change in his tone.",
+    "exampleCn": "他的语气有了微妙的变化。"
+  },
+  {
+    "word": "threshold",
+    "phonetic": "/ˈθreʃhəʊld/",
+    "partOfSpeech": "n.",
+    "definitionCn": "门槛；界限；临界点",
+    "definitionEn": "A level or point at which something starts to happen or changes.",
+    "exampleEn": "The temperature crossed the freezing threshold overnight.",
+    "exampleCn": "夜间气温越过了冰点。"
+  },
+  {
+    "word": "thrive",
+    "phonetic": "/θraɪv/",
+    "partOfSpeech": "v.",
+    "definitionCn": "茁壮成长；兴旺；繁荣",
+    "definitionEn": "To grow, develop, or be successful.",
+    "exampleEn": "These plants thrive in damp, shady soil.",
+    "exampleCn": "这些植物在潮湿阴凉的土壤中长势茂盛。"
+  },
+  {
+    "word": "wander",
+    "phonetic": "/ˈwɒndə(r)/",
+    "partOfSpeech": "v.",
+    "definitionCn": "漫步；闲逛；徘徊",
+    "definitionEn": "To walk slowly around a place, often without a clear purpose or direction.",
+    "exampleEn": "We wandered through the old town until sunset.",
+    "exampleCn": "我们在老城里闲逛，直到日落。"
+  }
+]
