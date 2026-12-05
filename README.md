@@ -180,6 +180,10 @@ images: { unoptimized: true }
 
 本项目不需要 Netlify Functions。若站点后台额外启用了 Next.js Runtime 且构建行为异常，可以跳过它（设置 `NETLIFY_NEXT_PLUGIN_SKIP=true`），发布目录仍然保持 `out`。
 
+### 自动部署
+
+当前 `main` 分支已关联 Netlify 生产站点：推送到 `main` 会自动触发构建与发布，也可以在 Netlify 后台手动触发 Deploy。
+
 ### 更新词条
 
 修改 `data/words.json` 并推送到仓库后，Netlify 会自动重新构建；也可以在 Netlify 后台手动触发 **Deploys → Trigger deploy**。静态站点没有运行时数据库，数据变更必须经过一次构建。
