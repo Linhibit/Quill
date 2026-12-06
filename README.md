@@ -108,7 +108,7 @@ public/_redirects         /word/* → /word/index.html（200 rewrite）
 ## 数据来源与许可
 
 - 词表、中英文释义、词性、变形：ECDICT（MIT）
-- 音标：ipa-dict（MIT）；缺失时回退 ECDICT
+- 音标：以英式 IPA 为主（ipa-dict MIT，重音位置与符号已规范化），缺失时回退 ECDICT
 - 例句：Tatoeba（CC BY 2.0 FR），页脚已署名；命中时会过滤不适宜中学场景的内容
 
 当前核心数据共 3672 条，其中 3390 条带双语例句；282 条暂无例句，详情页显示“例句待补充”。扩展词（四级高频、学术词汇、派生词、熟词僻义、短语）后续分批加入。
