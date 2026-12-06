@@ -89,16 +89,20 @@ export default function WordDetail({ entry }: WordDetailProps) {
                 {sense.definitionEn}
               </p>
 
-              <figure className="mt-4 rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6">
-                <blockquote>
-                  <p lang="en" className="font-serif text-lg leading-relaxed">
-                    {sense.exampleEn}
-                  </p>
-                </blockquote>
-                <figcaption className="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-                  {sense.exampleCn}
-                </figcaption>
-              </figure>
+              {sense.exampleEn && sense.exampleCn ? (
+                <figure className="mt-4 rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6">
+                  <blockquote>
+                    <p lang="en" className="font-serif text-lg leading-relaxed">
+                      {sense.exampleEn}
+                    </p>
+                  </blockquote>
+                  <figcaption className="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
+                    {sense.exampleCn}
+                  </figcaption>
+                </figure>
+              ) : (
+                <p className="mt-4 text-sm text-muted">例句待补充。</p>
+              )}
             </li>
           ))}
         </ol>

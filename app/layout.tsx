@@ -33,6 +33,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p className="font-serif text-base text-ink">Quill</p>
+            <p className="text-xs">
+              部分例句来自{' '}
+              <a
+                href="https://tatoeba.org"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-line underline-offset-2 hover:text-ink"
+              >
+                Tatoeba
+              </a>
+              （CC BY 2.0 FR）
+            </p>
             <p>纯静态词典 · 数据随构建更新</p>
           </div>
         </footer>

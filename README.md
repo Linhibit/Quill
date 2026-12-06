@@ -54,7 +54,7 @@ public/_redirects         /word/* → /word/index.html（200 rewrite）
 - 核心词由 `generateStaticParams` 预生成，保留独立 HTML 与 metadata。
 - 其余词条由 `/word` 壳读取 URL slug，再拉取对应首字母 chunk 渲染。
 - 新增词条不会增加构建页面数量，除非它进入核心词范围。
-- 核心词数量由 `STATIC_WORD_LIMIT` 控制，默认 50；正式数据阶段计划提高到 300–500。
+- 核心词数量由 `STATIC_WORD_LIMIT` 控制，默认 300；当前核心数据已导入 3672 个 headword。
 
 列表中的词条链接必须使用普通 `<a>`，不能使用 `next/link`：未预生成的路径需要整页跳转，交给 Netlify rewrite，而不是让 Next 客户端路由去请求不存在的 RSC 页面。
 
@@ -105,6 +105,14 @@ public/_redirects         /word/* → /word/index.html（200 rewrite）
 └─ package.json
 ```
 
+## 数据来源与许可
+
+- 词表、中英文释义、词性、变形：ECDICT（MIT）
+- 音标：ipa-dict（MIT）；缺失时回退 ECDICT
+- 例句：Tatoeba（CC BY 2.0 FR），页脚已署名；命中时会过滤不适宜中学场景的内容
+
+当前核心数据共 3672 条，其中 3390 条带双语例句；282 条暂无例句，详情页显示“例句待补充”。扩展词（四级高频、学术词汇、派生词、熟词僻义、短语）后续分批加入。
+
 ## 数据格式（v2）
 
 `data/words.json` 是对象数组，每条对应一个 headword。
@@ -149,7 +157,7 @@ public/_redirects         /word/* → /word/index.html（200 rewrite）
 
 - 同一个词的多义项放同一个 `senses` 数组，不要拆成多条。
 - 短语使用独立 `slug`，显示词保留空格，如 `word: "take off"`、`slug: "take-off"`。
-- 标签只用于展示和后续筛选，不把“3500”等范围数字写进页面文案。
+- 标签只用于展示和后续筛选，范围数字不写进页面文案。
 
 ### 新增词条
 
@@ -203,10 +211,10 @@ npm run build
 npm run preview
 ```
 
-- 首页显示 50 个样张，搜索“短暂”筛出 `ephemeral`。
-- 核心词 `/word/hero/` 为静态页，显示标签和 `heroes`。
-- 多义词 `/word/bank/` 显示两个义项。
-- 非预生成词（例如用 `STATIC_WORD_LIMIT=40` 构建后的 `/word/take/`）由详情壳加载。
+- 首页显示 3672 个词条，每页 50 条，分页器显示 74 页。
+- 搜索“短暂”返回 `ephemeral` 等 3 条结果。
+- 核心词 `/word/bank/` 为静态页，显示两个义项。
+- 非预生成词 `/word/ephemeral/` 由详情壳加载，标题和内容正常。
 - `/word/notreal/` 显示“没有找到这个词条”。
 - 收藏、主题切换刷新后保持。
 
@@ -216,4 +224,5 @@ npm run preview
 - 未知词通过 rewrite 进入壳，HTTP 状态为 200。
 - 标签目前只展示，没有标签筛选入口。
 - 变形只展示在词条页，搜索暂不索引变形形式。
-- 当前数据为 50 词样张，正式核心词表尚未批量导入。
+- 3672 条核心数据来自 ECDICT/Tatoeba，属于标准增强第一版；释义与例句仍需按抽检结果精修。
+- 282 条暂无例句；扩展词尚未批量导入。

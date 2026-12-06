@@ -96,18 +96,19 @@ function validateWords(entries: readonly Word[]): void {
       throw new Error(`[data/words.json] "${entry.word}" 至少需要一个义项。`);
     }
     for (const [index, sense] of entry.senses.entries()) {
-      for (const field of [
-        'partOfSpeech',
-        'definitionCn',
-        'definitionEn',
-        'exampleEn',
-        'exampleCn',
-      ] as const) {
+      for (const field of ['partOfSpeech', 'definitionCn', 'definitionEn'] as const) {
         if (sense[field] === '') {
           throw new Error(
             `[data/words.json] "${entry.word}" 第 ${index + 1} 个义项缺少 ${field}。`,
           );
         }
+      }
+
+      // 例句可以整体缺失（批量导入时允许待补），但不能只有中文或只有英文。
+      if ((sense.exampleEn === '') !== (sense.exampleCn === '')) {
+        throw new Error(
+          `[data/words.json] "${entry.word}" 第 ${index + 1} 个义项的例句不完整。`,
+        );
       }
     }
 
@@ -145,7 +146,7 @@ export function getWordBySlug(slug: string): Word | undefined {
   return words.find((entry) => entry.slug === target);
 }
 
-const DEFAULT_STATIC_LIMIT = 50;
+const DEFAULT_STATIC_LIMIT = 300;
 
 function readStaticLimit(): number {
   const parsed = Number.parseInt(process.env.STATIC_WORD_LIMIT ?? '', 10);
@@ -155,9 +156,25 @@ function readStaticLimit(): number {
 /** 预生成静态详情的词条数量。可通过 STATIC_WORD_LIMIT 在构建时调整。 */
 export const STATIC_WORD_LIMIT = readStaticLimit();
 
+/** 预生成优先级：初中词优先，其次高中，再其他。 */
+function staticPriority(entry: Word): number {
+  if (entry.tags.includes('zk')) {
+    return 0;
+  }
+  if (entry.tags.includes('gk')) {
+    return 1;
+  }
+  return 2;
+}
+
 /** 当前需要预生成 HTML 的核心词条。 */
 export function getStaticWords(): readonly Word[] {
-  return words.slice(0, STATIC_WORD_LIMIT);
+  return [...words]
+    .sort(
+      (a, b) =>
+        staticPriority(a) - staticPriority(b) || a.word.localeCompare(b.word, 'en'),
+    )
+    .slice(0, STATIC_WORD_LIMIT);
 }
 
 /** 详情页公用的首字母分组名，用于生成数据 chunk。 */
