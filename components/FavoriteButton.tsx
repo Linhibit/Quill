@@ -3,7 +3,10 @@
 import { useFavorites } from '@/hooks/useFavorites';
 
 interface FavoriteButtonProps {
-  word: string;
+  /** 收藏存储使用 slug，保证短语等 headword 也稳定。 */
+  slug: string;
+  /** 用于提示与无障碍标签的展示文字。 */
+  label?: string;
   className?: string;
   /** 详情页使用带文字的版本，列表里保持纯星标。 */
   showLabel?: boolean;
@@ -11,21 +14,23 @@ interface FavoriteButtonProps {
 
 /** 星标按钮，收藏状态直接来自 useFavorites。 */
 export default function FavoriteButton({
-  word,
+  slug,
+  label,
   className = '',
   showLabel = false,
 }: FavoriteButtonProps) {
   const { favorites, toggleFavorite } = useFavorites();
-  const active = favorites.has(word);
-  const label = active ? `取消收藏 ${word}` : `收藏 ${word}`;
+  const active = favorites.has(slug);
+  const text = label ?? slug;
+  const ariaLabel = active ? `取消收藏 ${text}` : `收藏 ${text}`;
 
   return (
     <button
       type="button"
-      onClick={() => toggleFavorite(word)}
+      onClick={() => toggleFavorite(slug)}
       aria-pressed={active}
-      aria-label={label}
-      title={label}
+      aria-label={ariaLabel}
+      title={ariaLabel}
       className={`inline-flex h-10 items-center justify-center rounded-full transition-colors active:scale-95 ${
         showLabel ? 'gap-2 px-3.5' : 'w-10'
       } ${

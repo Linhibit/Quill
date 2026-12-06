@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "data:build": "node scripts/build-data.mjs",
     "dev": "next dev",
+    "predev": "node scripts/build-data.mjs",
     "build": "next build",
-    "typecheck": "tsc --noEmit",
-    "preview": "serve out -l 4173"
+    "prebuild": "node scripts/build-data.mjs",
+    "preview": "node scripts/preview.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "14.2.35",

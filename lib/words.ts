@@ -1,52 +1,126 @@
 import rawWords from '@/data/words.json';
-import type { Word } from './types';
+import { FORM_ORDER, TAG_ORDER, sortTags } from './labels';
+import type { Word, WordFormKey, WordSense, WordTag } from './types';
 
-const WORD_FIELDS: readonly (keyof Word)[] = [
-  'word',
-  'phonetic',
-  'partOfSpeech',
-  'definitionCn',
-  'definitionEn',
-  'exampleEn',
-  'exampleCn',
-];
+const TAG_SET = new Set<string>(TAG_ORDER);
+const FORM_SET = new Set<string>(FORM_ORDER);
 
-/** 单词转详情页 slug：去空格、转小写。 */
-export function wordToSlug(word: string): string {
-  return word.trim().toLowerCase();
+/** 展示词条转 URL slug：小写，空格/标点转连字符。 */
+export function toSlug(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function normalizeSense(sense: WordSense): WordSense {
+  return {
+    partOfSpeech: sense.partOfSpeech.trim(),
+    definitionCn: sense.definitionCn.trim(),
+    definitionEn: sense.definitionEn.trim(),
+    exampleEn: sense.exampleEn.trim(),
+    exampleCn: sense.exampleCn.trim(),
+  };
+}
+
+function normalizeForms(forms: Word['forms']): Word['forms'] {
+  if (!forms) {
+    return undefined;
+  }
+
+  const normalized: Record<string, string> = {};
+  for (const [key, value] of Object.entries(forms)) {
+    if (typeof value === 'string' && value.trim() !== '') {
+      normalized[key] = value.trim();
+    }
+  }
+
+  return Object.keys(normalized).length > 0 ? (normalized as Word['forms']) : undefined;
 }
 
 function normalizeWord(entry: Word): Word {
   return {
-    word: entry.word.trim().toLowerCase(),
+    word: entry.word.trim(),
+    slug: entry.slug.trim().toLowerCase(),
     phonetic: entry.phonetic.trim(),
-    partOfSpeech: entry.partOfSpeech.trim(),
-    definitionCn: entry.definitionCn.trim(),
-    definitionEn: entry.definitionEn.trim(),
-    exampleEn: entry.exampleEn.trim(),
-    exampleCn: entry.exampleCn.trim(),
+    tags: sortTags(entry.tags),
+    senses: entry.senses.map(normalizeSense),
+    forms: normalizeForms(entry.forms),
+    type: entry.type === 'phrase' ? 'phrase' : 'word',
   };
 }
 
-/** 构建期校验：字段齐全、非空、slug 不重复。数据有误时直接让构建失败。 */
+/** 构建期校验：字段完整、slug 唯一、标签与变形字段合法。出错直接让构建失败。 */
 function validateWords(entries: readonly Word[]): void {
-  const seen = new Set<string>();
+  const seenSlugs = new Set<string>();
+  const seenWords = new Set<string>();
 
   for (const entry of entries) {
-    for (const field of WORD_FIELDS) {
-      const value = entry[field];
-      if (typeof value !== 'string' || value.trim() === '') {
-        throw new Error(
-          `[data/words.json] 词条 "${entry.word || '未知'}" 的字段 "${field}" 缺失或为空。`,
-        );
+    if (entry.word === '') {
+      throw new Error('[data/words.json] 存在空 word 字段。');
+    }
+    if (entry.phonetic === '') {
+      throw new Error(`[data/words.json] "${entry.word}" 缺少 phonetic。`);
+    }
+    if (entry.slug === '') {
+      throw new Error(`[data/words.json] "${entry.word}" 缺少 slug。`);
+    }
+    if (entry.slug !== toSlug(entry.word)) {
+      throw new Error(
+        `[data/words.json] "${entry.word}" 的 slug 应为 "${toSlug(entry.word)}"，实际为 "${entry.slug}"。`,
+      );
+    }
+    if (seenSlugs.has(entry.slug)) {
+      throw new Error(`[data/words.json] slug 重复："${entry.slug}"。`);
+    }
+    seenSlugs.add(entry.slug);
+
+    const wordKey = entry.word.toLowerCase();
+    if (seenWords.has(wordKey)) {
+      throw new Error(`[data/words.json] 词条重复："${entry.word}"。`);
+    }
+    seenWords.add(wordKey);
+
+    if (entry.tags.length === 0) {
+      throw new Error(`[data/words.json] "${entry.word}" 至少需要一个标签。`);
+    }
+    for (const tag of entry.tags) {
+      if (!TAG_SET.has(tag)) {
+        throw new Error(`[data/words.json] "${entry.word}" 含有未知标签 "${tag}"。`);
       }
     }
 
-    const slug = wordToSlug(entry.word);
-    if (seen.has(slug)) {
-      throw new Error(`[data/words.json] 出现重复词条："${entry.word}"。`);
+    if (entry.senses.length === 0) {
+      throw new Error(`[data/words.json] "${entry.word}" 至少需要一个义项。`);
     }
-    seen.add(slug);
+    for (const [index, sense] of entry.senses.entries()) {
+      for (const field of [
+        'partOfSpeech',
+        'definitionCn',
+        'definitionEn',
+        'exampleEn',
+        'exampleCn',
+      ] as const) {
+        if (sense[field] === '') {
+          throw new Error(
+            `[data/words.json] "${entry.word}" 第 ${index + 1} 个义项缺少 ${field}。`,
+          );
+        }
+      }
+    }
+
+    if (entry.forms) {
+      for (const [key, value] of Object.entries(entry.forms)) {
+        if (!FORM_SET.has(key)) {
+          throw new Error(`[data/words.json] "${entry.word}" 含有未知变形字段 "${key}"。`);
+        }
+        if (typeof value !== 'string' || value.trim() === '') {
+          throw new Error(`[data/words.json] "${entry.word}" 的 "${key}" 变形为空。`);
+        }
+      }
+    }
   }
 }
 
@@ -61,84 +135,35 @@ export const words: readonly Word[] = Object.freeze(
 
 /** 按 slug 取词条，找不到返回 undefined。 */
 export function getWordBySlug(slug: string): Word | undefined {
-  const target = wordToSlug(slug);
-  return words.find((entry) => entry.word === target);
+  let target: string;
+  try {
+    target = decodeURIComponent(slug).trim().toLowerCase();
+  } catch {
+    target = slug.trim().toLowerCase();
+  }
+
+  return words.find((entry) => entry.slug === target);
 }
 
-/** 列表每页条数。 */
-export const PAGE_SIZE = 50;
+const DEFAULT_STATIC_LIMIT = 50;
 
-/** 数据中出现过的首字母，供 A-Z 索引置灰判断。 */
-export const initialLetters: readonly string[] = Object.freeze(
-  [...new Set(words.map((entry) => entry.word.charAt(0).toUpperCase()))]
-    .filter((letter) => /^[A-Z]$/.test(letter))
-    .sort(),
-);
-
-export interface WordFilterOptions {
-  /** 英文单词或中文释义关键词。 */
-  query?: string;
-  /** 首字母，A-Z；null 表示不限。 */
-  letter?: string | null;
-  /** 是否只看收藏。 */
-  onlyFavorites?: boolean;
-  /** 已收藏的单词集合。 */
-  favorites?: ReadonlySet<string>;
+function readStaticLimit(): number {
+  const parsed = Number.parseInt(process.env.STATIC_WORD_LIMIT ?? '', 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_STATIC_LIMIT;
 }
 
-/** 首页过滤：关键词、首字母、收藏三者同时生效。 */
-export function filterWords({
-  query = '',
-  letter = null,
-  onlyFavorites = false,
-  favorites,
-}: WordFilterOptions = {}): readonly Word[] {
-  const keyword = query.trim().toLowerCase();
-  const initial = letter ? letter.trim().toUpperCase() : null;
+/** 预生成静态详情的词条数量。可通过 STATIC_WORD_LIMIT 在构建时调整。 */
+export const STATIC_WORD_LIMIT = readStaticLimit();
 
-  return words.filter((entry) => {
-    if (initial && entry.word.charAt(0).toUpperCase() !== initial) {
-      return false;
-    }
-
-    if (onlyFavorites && !(favorites?.has(entry.word) ?? false)) {
-      return false;
-    }
-
-    if (keyword === '') {
-      return true;
-    }
-
-    return entry.word.includes(keyword) || entry.definitionCn.includes(keyword);
-  });
+/** 当前需要预生成 HTML 的核心词条。 */
+export function getStaticWords(): readonly Word[] {
+  return words.slice(0, STATIC_WORD_LIMIT);
 }
 
-export interface PaginatedResult<T> {
-  items: T[];
-  /** 实际生效的页码，超出范围时会被收敛到有效区间。 */
-  page: number;
-  pageCount: number;
-  total: number;
-  pageSize: number;
+/** 详情页公用的首字母分组名，用于生成数据 chunk。 */
+export function initialOfWord(word: string): string {
+  const first = word.trim().charAt(0).toUpperCase();
+  return /^[A-Z]$/.test(first) ? first : '_';
 }
 
-/** 通用本地分页。 */
-export function paginate<T>(
-  items: readonly T[],
-  requestedPage: number,
-  pageSize: number = PAGE_SIZE,
-): PaginatedResult<T> {
-  const size = Math.max(1, Math.trunc(pageSize));
-  const total = items.length;
-  const pageCount = Math.max(1, Math.ceil(total / size));
-  const page = Math.min(Math.max(1, Math.trunc(requestedPage) || 1), pageCount);
-  const start = (page - 1) * size;
-
-  return {
-    items: items.slice(start, start + size),
-    page,
-    pageCount,
-    total,
-    pageSize: size,
-  };
-}
+export type { Word, WordFormKey, WordSense, WordTag };

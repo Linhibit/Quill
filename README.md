@@ -1,8 +1,8 @@
 # Quill · 在线词典
 
-Quill 是一个纯前端的静态在线词典。输入英文单词或中文释义即可筛选词条，查看音标、词性、中英文释义与双语例句；喜欢的词可以收藏在浏览器本地，亮色 / 暗色主题随时切换。
+Quill 是一个纯前端的静态在线词典。输入英文单词或中文释义即可筛选词条，查看音标、词性、中英文释义、双语例句和变形；喜欢的词可以收藏在浏览器本地，亮色 / 暗色主题随时切换。
 
-站点不依赖后端服务，所有词条在构建时读取，详情页全部预生成，可直接托管在 Netlify 的静态 CDN 上。
+站点不依赖后端服务，词条数据随构建生成静态文件，托管在 Netlify 的静态 CDN 上。
 
 在线地址：<https://quill-dict.netlify.app>
 
@@ -13,7 +13,7 @@ Quill 是一个纯前端的静态在线词典。输入英文单词或中文释�
 | 框架 | Next.js 14（App Router） |
 | 语言 | TypeScript（`strict`） |
 | 样式 | Tailwind CSS 3.4，`darkMode: 'class'` |
-| 数据 | `data/words.json`，构建时导入 |
+| 数据 | `data/words.json`，构建期读取并拆分 |
 | 导出 | `output: 'export'`，产物在 `out/` |
 | 托管 | Netlify（纯静态，无 Functions） |
 
@@ -31,38 +31,47 @@ npm run dev        # 开发模式 http://localhost:3000
 ```bash
 npm run typecheck  # TypeScript 检查
 npm run build      # 生成静态站点到 out/
-npm run preview    # 用静态服务器预览 out/，http://localhost:4173
+npm run preview    # 本地静态服务器，http://localhost:4173
 ```
 
-`npm run preview` 只读取已经构建好的 `out/`，所以需要先执行 `npm run build`。
+`predev` / `prebuild` 会自动执行 `scripts/build-data.mjs`，把 `data/words.json` 拆成搜索索引和首字母详情 chunk。`npm run preview` 只读取已构建的 `out/`，需要先执行 `npm run build`。
 
-## 页面与功能
+## 构建架构
 
-- `/`：首页。搜索框（英文单词 / 中文释义）、A-Z 首字母索引、全部词条 / 我的收藏切换、每页 50 条的分页列表。
-- `/word/[word]/`：词条详情。展示单词、音标、词性、中文释义、英文释义、英文例句、中文例句，并提供收藏按钮。
-- 收藏：列表星标与详情页按钮共用同一状态，存于 `localStorage`，无需登录。
-- 主题：亮色 / 暗色切换，首次访问跟随系统偏好，手动切换后写入 `localStorage`。
-- 404：未收录的词条路径与未知路径使用静态 `404.html`。
+详情页不是“每个词一张 HTML”，而是混合模式：
 
-本地存储 key：
+```text
+/                         首页（静态）
+/word/                   详情壳（静态）
+/word/<slug>/            只为核心词预生成的静态详情
+public/data/
+  search-index.json       首页搜索索引
+  words/a.json … z.json   详情数据，按首字母懒加载
+public/_redirects         /word/* → /word/index.html（200 rewrite）
+```
 
-| Key | 内容 |
-| --- | --- |
-| `quill:favorites` | 收藏的单词数组，如 `["subtle","thrive"]` |
-| `quill:theme` | `"light"` 或 `"dark"` |
+- 首页只加载 `search-index.json`，不携带完整释义和例句。
+- 核心词由 `generateStaticParams` 预生成，保留独立 HTML 与 metadata。
+- 其余词条由 `/word` 壳读取 URL slug，再拉取对应首字母 chunk 渲染。
+- 新增词条不会增加构建页面数量，除非它进入核心词范围。
+- 核心词数量由 `STATIC_WORD_LIMIT` 控制，默认 50；正式数据阶段计划提高到 300–500。
+
+列表中的词条链接必须使用普通 `<a>`，不能使用 `next/link`：未预生成的路径需要整页跳转，交给 Netlify rewrite，而不是让 Next 客户端路由去请求不存在的 RSC 页面。
 
 ## 目录结构
 
 ```text
 .
 ├─ app/
-│  ├─ layout.tsx              # 根布局、字体、主题初始化、页头页脚
-│  ├─ page.tsx                # 首页
-│  ├─ globals.css             # Tailwind 入口与主题变量
-│  ├─ not-found.tsx           # 404 页面
-│  └─ word/[word]/page.tsx    # 词条详情，generateStaticParams 预生成
+│  ├─ layout.tsx
+│  ├─ page.tsx
+│  ├─ globals.css
+│  ├─ not-found.tsx
+│  └─ word/
+│     ├─ page.tsx              # 详情壳
+│     └─ [word]/page.tsx       # 核心词静态详情
 ├─ components/
-│  ├─ DictionaryBrowser.tsx   # 首页查询区状态编排
+│  ├─ DictionaryBrowser.tsx    # 首页查询区
 │  ├─ SearchBar.tsx
 │  ├─ AlphabetIndex.tsx
 │  ├─ FilterTabs.tsx
@@ -72,88 +81,101 @@ npm run preview    # 用静态服务器预览 out/，http://localhost:4173
 │  ├─ EmptyState.tsx
 │  ├─ Header.tsx
 │  ├─ ThemeToggle.tsx
-│  └─ QuillMark.tsx
+│  ├─ QuillMark.tsx
+│  ├─ WordDetail.tsx           # 静态页与壳共用
+│  └─ WordDetailShell.tsx      # 客户端兜底详情
 ├─ hooks/
 │  ├─ useFavorites.ts
 │  └─ useTheme.ts
 ├─ lib/
-│  ├─ types.ts                # Word 类型
-│  ├─ words.ts                # 数据导入、校验、过滤、分页
-│  ├─ favorites.ts            # 收藏的 localStorage 存储
-│  └─ theme.ts                # 主题读写与防闪烁脚本
-├─ data/words.json            # 唯一数据源
-├─ next.config.mjs            # 静态导出配置
-├─ netlify.toml               # Netlify 构建与缓存配置
+│  ├─ types.ts                 # Word / WordSense / SearchEntry
+│  ├─ labels.ts                # 标签与变形显示名
+│  ├─ words.ts                 # 数据校验、slug、静态词选择
+│  ├─ search.ts                # 首页过滤与分页
+│  ├─ favorites.ts
+│  └─ theme.ts
+├─ scripts/
+│  ├─ build-data.mjs           # 拆分搜索索引与 chunk
+│  └─ preview.mjs              # 模拟 Netlify rewrite 的本地预览
+├─ data/words.json             # 唯一数据源
+├─ public/_redirects
+├─ netlify.toml
+├─ next.config.mjs
 ├─ tailwind.config.ts
-├─ postcss.config.mjs
-├─ tsconfig.json
 └─ package.json
 ```
 
-## 数据格式
+## 数据格式（v2）
 
-`data/words.json` 是对象数组，每条对应一个词条。
+`data/words.json` 是对象数组，每条对应一个 headword。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `word` | string | 小写英文单词，全站唯一；同时作为详情页 slug |
-| `phonetic` | string | 带斜杠的 IPA 音标，如 `/ˈsʌtl/` |
-| `partOfSpeech` | string | 词性缩写，如 `n.`、`v.`、`adj.`；多词性用 `/` 连接 |
-| `definitionCn` | string | 中文释义，多义项用 `；` 分隔，参与中文搜索 |
-| `definitionEn` | string | 英文释义 |
-| `exampleEn` | string | 英文例句 |
-| `exampleCn` | string | 例句的中文翻译 |
+| `word` | string | 展示用词条，如 `take off` |
+| `slug` | string | URL slug，如 `take-off`；必须唯一 |
+| `phonetic` | string | 带斜杠的 IPA |
+| `tags` | string[] | `zk` 初中、`gk` 高中、`cet4`、`academic`、`derived`、`polysemy`、`phrase` |
+| `senses` | object[] | 至少一个义项；每个含词性、中英释义、双语例句 |
+| `forms` | object | 可选；复数、过去式、过去分词、现在分词、第三人称、比较级、最高级 |
+| `type` | string | 可选；`word` 或 `phrase` |
 
-示例条目：
+示例：
 
 ```json
 {
-  "word": "wander",
-  "phonetic": "/ˈwɒndə(r)/",
-  "partOfSpeech": "v.",
-  "definitionCn": "漫步；闲逛；徘徊",
-  "definitionEn": "To walk slowly around a place, often without a clear purpose or direction.",
-  "exampleEn": "We wandered through the old town until sunset.",
-  "exampleCn": "我们在老城里闲逛，直到日落。"
+  "word": "bank",
+  "slug": "bank",
+  "phonetic": "/bæŋk/",
+  "tags": ["zk", "gk", "polysemy"],
+  "senses": [
+    {
+      "partOfSpeech": "n.",
+      "definitionCn": "银行",
+      "definitionEn": "An institution that keeps and lends money.",
+      "exampleEn": "She works at a bank in the city center.",
+      "exampleCn": "她在市中心的一家银行工作。"
+    },
+    {
+      "partOfSpeech": "n.",
+      "definitionCn": "河岸",
+      "definitionEn": "The land along the side of a river.",
+      "exampleEn": "We sat on the bank of the river.",
+      "exampleCn": "我们坐在河岸上。"
+    }
+  ],
+  "forms": { "plural": "banks" }
 }
 ```
 
+- 同一个词的多义项放同一个 `senses` 数组，不要拆成多条。
+- 短语使用独立 `slug`，显示词保留空格，如 `word: "take off"`、`slug: "take-off"`。
+- 标签只用于展示和后续筛选，不把“3500”等范围数字写进页面文案。
+
 ### 新增词条
 
-1. 在 `data/words.json` 数组末尾追加一个同样结构的对象，`word` 使用小写且不要与已有词条重复。
-2. 执行 `npm run build`。构建时会校验所有字段非空、单词唯一；有问题的数据会直接让构建失败并给出提示。
-3. 详情页由 `generateStaticParams` 自动生成，不需要改路由或组件代码。
+1. 在 `data/words.json` 中追加对象，保证 `slug` 唯一且等于 `word` 的 slug 化结果。
+2. 执行 `npm run build`。构建会校验字段、slug、标签和变形；错误会直接失败。
+3. `scripts/build-data.mjs` 自动生成搜索索引和详情 chunk；核心词详情页由 `generateStaticParams` 生成。
 
-一词一条：同一单词有多个词性时合并进同一条记录，`partOfSpeech` 用 `/` 连接，`definitionCn` 用 `；` 分隔义项。
+## 搜索与分页
 
-## 搜索与分页规则
-
-- 关键词会 trim 并转小写，匹配 `word` 的子串或 `definitionCn` 的子串。
-- 关键词、首字母、收藏范围三个条件同时生效（AND）。
-- 列表按字母序展示，不改变原始数据顺序。
-- 每页 50 条，由 `lib/words.ts` 的 `PAGE_SIZE` 控制；当前数据不足 50 条，所以分页器不会出现。
-- 筛选状态只保存在组件内存中，不写入 URL。
+- 关键词 trim + 小写，匹配 `word` / `slug` 子串或任一义项的中文释义。
+- 关键词、首字母、收藏范围三者同时生效。
+- 按字母序展示，每页 50 条。
+- 筛选状态不写入 URL。
 
 ## 静态导出说明
 
-[next.config.mjs](next.config.mjs) 已配置：
+[next.config.mjs](next.config.mjs) 配置 `output: 'export'`、`trailingSlash: true`、`images.unoptimized`。因此：
 
-```js
-output: 'export',
-trailingSlash: true,
-images: { unoptimized: true }
-```
-
-因此：
-
-- 不存在 API Route、Server Action、middleware、ISR 或运行时后端。
-- 每个词条对应 `out/word/<word>/index.html`，可直接访问和刷新。
-- 图片如需使用，必须自行提供静态资源；没有 Next 图片优化服务。
-- 所有筛选、分页、收藏与主题逻辑都在浏览器中完成。
+- 没有 API Route、Server Action、middleware 或运行时后端。
+- 构建页面数 = 首页 + 详情壳 + 核心词静态页 + 404，不随全量词条数增长。
+- 搜索、分页、收藏、主题全部在浏览器完成。
+- 长尾词由 Netlify `_redirects` 兜底；未知词在客户端显示“没有找到”，HTTP 状态为 200。
 
 ## 部署到 Netlify
 
-仓库内的 [netlify.toml](netlify.toml) 已包含构建配置：
+[netlify.toml](netlify.toml) 已配置：
 
 ```toml
 [build]
@@ -163,30 +185,15 @@ images: { unoptimized: true }
 [build.environment]
   NODE_VERSION = "20"
   NEXT_TELEMETRY_DISABLED = "1"
-
-[[headers]]
-  for = "/_next/static/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
 ```
 
-### 步骤
+并包含 `/_next/static/*` 长缓存与 `/data/*` 重新校验的响应头。
 
-1. 将项目推送到 GitHub / GitLab / Bitbucket。
-2. 在 Netlify 选择 **Add new site → Import an existing project**，选中仓库。
-3. Base directory 留空（项目就在仓库根目录）；构建命令与发布目录会自动读取 `netlify.toml`，确认是 `npm run build` 和 `out`。
-4. 触发首次部署。Netlify 会自动安装依赖并读取 Node 20。
-5. 绑定自定义域名并开启 HTTPS（Netlify 默认提供）。
+当前 `main` 已关联 Netlify 生产站点，推送提交会自动触发构建；也可以在 Netlify 后台手动触发 Deploy。站点设置中保留了 `NETLIFY_NEXT_PLUGIN_SKIP=true`，避免 Next SSR runtime 介入纯静态导出。
 
-本项目不需要 Netlify Functions。若站点后台额外启用了 Next.js Runtime 且构建行为异常，可以跳过它（设置 `NETLIFY_NEXT_PLUGIN_SKIP=true`），发布目录仍然保持 `out`。
+### 更新数据
 
-### 自动部署
-
-当前 `main` 分支已关联 Netlify 生产站点：推送到 `main` 会自动触发构建与发布，也可以在 Netlify 后台手动触发 Deploy。
-
-### 更新词条
-
-修改 `data/words.json` 并推送到仓库后，Netlify 会自动重新构建；也可以在 Netlify 后台手动触发 **Deploys → Trigger deploy**。静态站点没有运行时数据库，数据变更必须经过一次构建。
+修改 `data/words.json` 并推送到 `main`，Netlify 会运行 `prebuild` 重新生成 `public/data` 并构建。静态站点没有运行时数据库，数据变更必须经过一次构建。
 
 ## 本地验收
 
@@ -196,44 +203,17 @@ npm run build
 npm run preview
 ```
 
-构建成功的标志：
-
-- `out/index.html`、`out/404.html` 存在。
-- 每个词条都有 `out/word/<word>/index.html`；当前数据下为 10 个详情页。
-- 终端输出中 `/word/[word]` 为 SSG，并列出所有词条路径。
-
-在 `http://localhost:4173` 检查：
-
-- 首页搜索“短暂”或“subtle”，列表正确过滤；搜索不存在的词显示空状态。
-- 点击首字母 H 只显示 horizon；再次点击取消筛选。
-- 星标收藏后刷新页面，收藏与数量仍然保留。
-- 主题切换后刷新页面，主题保持不变。
-- 从列表进入详情页，可看到全部字段，并可直接收藏 / 取消收藏。
-- 直接访问 `/word/ephemeral/` 能打开；访问 `/word/notreal/` 返回 404。
-
-## Netlify 部署验收清单
-
-- [ ] 构建命令为 `npm run build`，发布目录为 `out`，Node 版本为 20。
-- [ ] 部署日志无错误，没有生成 Functions。
-- [ ] 线上首页 `/` 返回 200，样式与字体正常加载。
-- [ ] 当前 10 个 `/word/<word>/` 详情页全部返回 200。
-- [ ] 未知词条 `/word/notreal/` 与随机路径返回 404 页面。
-- [ ] 直接刷新详情页 URL 不出现 404（静态文件托管正确）。
-- [ ] `/_next/static/*` 资源返回 200，且带有长缓存响应头。
-- [ ] 搜索（英文 / 中文）、A-Z 索引、组合筛选在线上正常。
-- [ ] 收藏与主题在刷新后保持；无 console 报错。
-- [ ] 390px 宽度下布局、搜索框、字母索引、详情页均可用。
-- [ ] 修改 `data/words.json` 后重新部署，新词条详情页自动出现。
+- 首页显示 50 个样张，搜索“短暂”筛出 `ephemeral`。
+- 核心词 `/word/hero/` 为静态页，显示标签和 `heroes`。
+- 多义词 `/word/bank/` 显示两个义项。
+- 非预生成词（例如用 `STATIC_WORD_LIMIT=40` 构建后的 `/word/take/`）由详情壳加载。
+- `/word/notreal/` 显示“没有找到这个词条”。
+- 收藏、主题切换刷新后保持。
 
 ## 已知限制
 
-- 筛选状态不写入 URL，刷新会重置为全部词条。
-- 收藏保存在当前浏览器的 `localStorage`，换设备或换浏览器不会同步。
-- 全部词条会随页面发送到浏览器做本地过滤；数据量明显增大时需评估首屏体积。
-- 没有账号系统、评论、发音音频等额外功能。
-
-## 维护
-
-- 调整每页条数：修改 `lib/words.ts` 中的 `PAGE_SIZE`。
-- 调整配色与字体：修改 `app/globals.css` 的主题变量与 `tailwind.config.ts`。
-- 页面文案与 SEO：首页在 `app/page.tsx`，详情页 metadata 在 `app/word/[word]/page.tsx`。
+- 长尾词没有独立 HTML 和独立 metadata；核心词才有 SEO 页面。
+- 未知词通过 rewrite 进入壳，HTTP 状态为 200。
+- 标签目前只展示，没有标签筛选入口。
+- 变形只展示在词条页，搜索暂不索引变形形式。
+- 当前数据为 50 词样张，正式核心词表尚未批量导入。

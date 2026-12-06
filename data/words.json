@@ -1,92 +1,990 @@
 [
   {
     "word": "ephemeral",
+    "slug": "ephemeral",
     "phonetic": "/ɪˈfem(ə)rəl/",
-    "partOfSpeech": "adj.",
-    "definitionCn": "短暂的；转瞬即逝的",
-    "definitionEn": "Lasting for only a very short time.",
-    "exampleEn": "The beauty of the cherry blossoms is ephemeral, lasting only a few days.",
-    "exampleCn": "樱花之美转瞬即逝，只持续几天。"
+    "tags": ["cet4"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "短暂的；转瞬即逝的",
+        "definitionEn": "Lasting for only a very short time.",
+        "exampleEn": "The beauty of the cherry blossoms is ephemeral, lasting only a few days.",
+        "exampleCn": "樱花之美转瞬即逝，只持续几天。"
+      }
+    ]
   },
   {
     "word": "horizon",
+    "slug": "horizon",
     "phonetic": "/həˈraɪzn/",
-    "partOfSpeech": "n.",
-    "definitionCn": "地平线；（知识、经验的）范围，眼界",
-    "definitionEn": "The line where the earth's surface and the sky appear to meet.",
-    "exampleEn": "The sun sank slowly below the horizon.",
-    "exampleCn": "太阳缓缓沉入地平线以下。"
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "地平线；（知识、经验的）范围，眼界",
+        "definitionEn": "The line where the earth's surface and the sky appear to meet.",
+        "exampleEn": "The sun sank slowly below the horizon.",
+        "exampleCn": "太阳缓缓沉入地平线以下。"
+      }
+    ]
   },
   {
     "word": "luminous",
+    "slug": "luminous",
     "phonetic": "/ˈluːmɪnəs/",
-    "partOfSpeech": "adj.",
-    "definitionCn": "发光的；明亮的",
-    "definitionEn": "Giving off light; bright or shining.",
-    "exampleEn": "The luminous dial of the watch glowed in the dark.",
-    "exampleCn": "手表的夜光表盘在黑暗中发亮。"
+    "tags": ["gk"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "发光的；明亮的",
+        "definitionEn": "Giving off light; bright or shining.",
+        "exampleEn": "The luminous dial of the watch glowed in the dark.",
+        "exampleCn": "手表的夜光表盘在黑暗中发亮。"
+      }
+    ]
   },
   {
     "word": "meticulous",
+    "slug": "meticulous",
     "phonetic": "/məˈtɪkjələs/",
-    "partOfSpeech": "adj.",
-    "definitionCn": "一丝不苟的；极其仔细的",
-    "definitionEn": "Very careful and paying great attention to detail.",
-    "exampleEn": "She kept meticulous notes of every experiment.",
-    "exampleCn": "她为每次实验都做了极其细致的记录。"
+    "tags": ["gk", "cet4"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "一丝不苟的；极其仔细的",
+        "definitionEn": "Very careful and paying great attention to detail.",
+        "exampleEn": "She kept meticulous notes of every experiment.",
+        "exampleCn": "她为每次实验都做了极其细致的记录。"
+      }
+    ]
   },
   {
     "word": "resilience",
+    "slug": "resilience",
     "phonetic": "/rɪˈzɪliəns/",
-    "partOfSpeech": "n.",
-    "definitionCn": "韧性；恢复力；适应力",
-    "definitionEn": "The ability to recover quickly from difficulties.",
-    "exampleEn": "Her resilience helped her rebuild her life after the flood.",
-    "exampleCn": "她的韧性帮助她在洪水之后重建了生活。"
+    "tags": ["gk", "cet4", "academic"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "韧性；恢复力；适应力",
+        "definitionEn": "The ability to recover quickly from difficulties.",
+        "exampleEn": "Her resilience helped her rebuild her life after the flood.",
+        "exampleCn": "她的韧性帮助她在洪水之后重建了生活。"
+      }
+    ]
   },
   {
     "word": "serendipity",
+    "slug": "serendipity",
     "phonetic": "/ˌserənˈdɪpəti/",
-    "partOfSpeech": "n.",
-    "definitionCn": "机缘巧合；意外发现美好事物的运气",
-    "definitionEn": "The fact of finding interesting or valuable things by chance.",
-    "exampleEn": "Meeting my mentor was pure serendipity.",
-    "exampleCn": "遇见我的导师纯属机缘巧合。"
+    "tags": ["cet4"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "机缘巧合；意外发现美好事物的运气",
+        "definitionEn": "The fact of finding interesting or valuable things by chance.",
+        "exampleEn": "Meeting my mentor was pure serendipity.",
+        "exampleCn": "遇见我的导师纯属机缘巧合。"
+      }
+    ]
   },
   {
     "word": "subtle",
+    "slug": "subtle",
     "phonetic": "/ˈsʌtl/",
-    "partOfSpeech": "adj.",
-    "definitionCn": "微妙的；不易察觉的；细微的",
-    "definitionEn": "Not obvious, and therefore difficult to notice.",
-    "exampleEn": "There was a subtle change in his tone.",
-    "exampleCn": "他的语气有了微妙的变化。"
+    "tags": ["gk", "cet4"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "微妙的；不易察觉的；细微的",
+        "definitionEn": "Not obvious, and therefore difficult to notice.",
+        "exampleEn": "There was a subtle change in his tone.",
+        "exampleCn": "他的语气有了微妙的变化。"
+      }
+    ]
   },
   {
     "word": "threshold",
+    "slug": "threshold",
     "phonetic": "/ˈθreʃhəʊld/",
-    "partOfSpeech": "n.",
-    "definitionCn": "门槛；界限；临界点",
-    "definitionEn": "A level or point at which something starts to happen or changes.",
-    "exampleEn": "The temperature crossed the freezing threshold overnight.",
-    "exampleCn": "夜间气温越过了冰点。"
+    "tags": ["gk", "cet4"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "门槛；界限；临界点",
+        "definitionEn": "A level or point at which something starts to happen or changes.",
+        "exampleEn": "The temperature crossed the freezing threshold overnight.",
+        "exampleCn": "夜间气温越过了冰点。"
+      }
+    ]
   },
   {
     "word": "thrive",
+    "slug": "thrive",
     "phonetic": "/θraɪv/",
-    "partOfSpeech": "v.",
-    "definitionCn": "茁壮成长；兴旺；繁荣",
-    "definitionEn": "To grow, develop, or be successful.",
-    "exampleEn": "These plants thrive in damp, shady soil.",
-    "exampleCn": "这些植物在潮湿阴凉的土壤中长势茂盛。"
+    "tags": ["gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "茁壮成长；兴旺；繁荣",
+        "definitionEn": "To grow, develop, or be successful.",
+        "exampleEn": "These plants thrive in damp, shady soil.",
+        "exampleCn": "这些植物在潮湿阴凉的土壤中长势茂盛。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "thrives",
+      "past": "thrived",
+      "pastParticiple": "thrived",
+      "presentParticiple": "thriving"
+    }
   },
   {
     "word": "wander",
+    "slug": "wander",
     "phonetic": "/ˈwɒndə(r)/",
-    "partOfSpeech": "v.",
-    "definitionCn": "漫步；闲逛；徘徊",
-    "definitionEn": "To walk slowly around a place, often without a clear purpose or direction.",
-    "exampleEn": "We wandered through the old town until sunset.",
-    "exampleCn": "我们在老城里闲逛，直到日落。"
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "漫步；闲逛；徘徊",
+        "definitionEn": "To walk slowly around a place, often without a clear purpose or direction.",
+        "exampleEn": "We wandered through the old town until sunset.",
+        "exampleCn": "我们在老城里闲逛，直到日落。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "wanders",
+      "past": "wandered",
+      "pastParticiple": "wandered",
+      "presentParticiple": "wandering"
+    }
+  },
+  {
+    "word": "go",
+    "slug": "go",
+    "phonetic": "/ɡəʊ/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "去；走；（事情）进行",
+        "definitionEn": "To move or travel from one place to another.",
+        "exampleEn": "We go to school by bus every morning.",
+        "exampleCn": "我们每天早上坐公交车去上学。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "goes",
+      "past": "went",
+      "pastParticiple": "gone",
+      "presentParticiple": "going"
+    }
+  },
+  {
+    "word": "take",
+    "slug": "take",
+    "phonetic": "/teɪk/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "拿；带走；花费（时间）",
+        "definitionEn": "To carry or move something from one place to another.",
+        "exampleEn": "Please take an umbrella with you.",
+        "exampleCn": "请随身带把伞。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "takes",
+      "past": "took",
+      "pastParticiple": "taken",
+      "presentParticiple": "taking"
+    }
+  },
+  {
+    "word": "see",
+    "slug": "see",
+    "phonetic": "/siː/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "看见；明白",
+        "definitionEn": "To notice something with your eyes.",
+        "exampleEn": "I can see the mountains from my window.",
+        "exampleCn": "我从窗户能看到群山。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "sees",
+      "past": "saw",
+      "pastParticiple": "seen",
+      "presentParticiple": "seeing"
+    }
+  },
+  {
+    "word": "write",
+    "slug": "write",
+    "phonetic": "/raɪt/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "写；写作",
+        "definitionEn": "To make letters or words on paper or a screen.",
+        "exampleEn": "She writes a short email every morning.",
+        "exampleCn": "她每天早上写一封简短的邮件。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "writes",
+      "past": "wrote",
+      "pastParticiple": "written",
+      "presentParticiple": "writing"
+    }
+  },
+  {
+    "word": "begin",
+    "slug": "begin",
+    "phonetic": "/bɪˈɡɪn/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "开始",
+        "definitionEn": "To start doing something.",
+        "exampleEn": "The meeting will begin at nine.",
+        "exampleCn": "会议将在九点开始。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "begins",
+      "past": "began",
+      "pastParticiple": "begun",
+      "presentParticiple": "beginning"
+    }
+  },
+  {
+    "word": "break",
+    "slug": "break",
+    "phonetic": "/breɪk/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "打破；损坏",
+        "definitionEn": "To damage something so that it no longer works.",
+        "exampleEn": "Be careful not to break the glass.",
+        "exampleCn": "小心别打碎玻璃。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "breaks",
+      "past": "broke",
+      "pastParticiple": "broken",
+      "presentParticiple": "breaking"
+    }
+  },
+  {
+    "word": "choose",
+    "slug": "choose",
+    "phonetic": "/tʃuːz/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "选择",
+        "definitionEn": "To decide which one you want.",
+        "exampleEn": "You can choose any book from the shelf.",
+        "exampleCn": "你可以从书架上选任何一本书。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "chooses",
+      "past": "chose",
+      "pastParticiple": "chosen",
+      "presentParticiple": "choosing"
+    }
+  },
+  {
+    "word": "drive",
+    "slug": "drive",
+    "phonetic": "/draɪv/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "驾驶；开车送",
+        "definitionEn": "To control a car or other vehicle.",
+        "exampleEn": "My father drives me to school on rainy days.",
+        "exampleCn": "下雨天我爸爸开车送我上学。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "drives",
+      "past": "drove",
+      "pastParticiple": "driven",
+      "presentParticiple": "driving"
+    }
+  },
+  {
+    "word": "eat",
+    "slug": "eat",
+    "phonetic": "/iːt/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "吃",
+        "definitionEn": "To put food in your mouth and swallow it.",
+        "exampleEn": "We usually eat dinner at seven.",
+        "exampleCn": "我们通常七点吃晚饭。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "eats",
+      "past": "ate",
+      "pastParticiple": "eaten",
+      "presentParticiple": "eating"
+    }
+  },
+  {
+    "word": "fall",
+    "slug": "fall",
+    "phonetic": "/fɔːl/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "落下；跌倒",
+        "definitionEn": "To move down toward the ground.",
+        "exampleEn": "Leaves fall from the trees in autumn.",
+        "exampleCn": "秋天树叶从树上落下。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "falls",
+      "past": "fell",
+      "pastParticiple": "fallen",
+      "presentParticiple": "falling"
+    }
+  },
+  {
+    "word": "give",
+    "slug": "give",
+    "phonetic": "/ɡɪv/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "给；赠送",
+        "definitionEn": "To hand something to someone.",
+        "exampleEn": "She gave me a book for my birthday.",
+        "exampleCn": "她送了我一本书作为生日礼物。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "gives",
+      "past": "gave",
+      "pastParticiple": "given",
+      "presentParticiple": "giving"
+    }
+  },
+  {
+    "word": "know",
+    "slug": "know",
+    "phonetic": "/nəʊ/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "知道；认识",
+        "definitionEn": "To have information about something in your mind.",
+        "exampleEn": "Do you know the answer to this question?",
+        "exampleCn": "你知道这个问题的答案吗？"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "knows",
+      "past": "knew",
+      "pastParticiple": "known",
+      "presentParticiple": "knowing"
+    }
+  },
+  {
+    "word": "speak",
+    "slug": "speak",
+    "phonetic": "/spiːk/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "说；讲话",
+        "definitionEn": "To say words with your voice.",
+        "exampleEn": "She speaks English and Chinese.",
+        "exampleCn": "她会说英语和中文。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "speaks",
+      "past": "spoke",
+      "pastParticiple": "spoken",
+      "presentParticiple": "speaking"
+    }
+  },
+  {
+    "word": "swim",
+    "slug": "swim",
+    "phonetic": "/swɪm/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "游泳",
+        "definitionEn": "To move through water using your arms and legs.",
+        "exampleEn": "The children swim in the pool every Sunday.",
+        "exampleCn": "孩子们每周日在泳池游泳。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "swims",
+      "past": "swam",
+      "pastParticiple": "swum",
+      "presentParticiple": "swimming"
+    }
+  },
+  {
+    "word": "think",
+    "slug": "think",
+    "phonetic": "/θɪŋk/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "想；认为",
+        "definitionEn": "To use your mind to consider something.",
+        "exampleEn": "I think this book is worth reading.",
+        "exampleCn": "我认为这本书值得一读。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "thinks",
+      "past": "thought",
+      "pastParticiple": "thought",
+      "presentParticiple": "thinking"
+    }
+  },
+  {
+    "word": "hero",
+    "slug": "hero",
+    "phonetic": "/ˈhɪərəʊ/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "英雄；主角",
+        "definitionEn": "A person admired for courage or great achievements.",
+        "exampleEn": "The firefighter became a local hero.",
+        "exampleCn": "这位消防员成了当地的英雄。"
+      }
+    ],
+    "forms": {
+      "plural": "heroes"
+    }
+  },
+  {
+    "word": "video",
+    "slug": "video",
+    "phonetic": "/ˈvɪdiəʊ/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "视频；录像",
+        "definitionEn": "A recording of moving images.",
+        "exampleEn": "She watched a short video about space.",
+        "exampleCn": "她看了一段关于太空的短视频。"
+      }
+    ],
+    "forms": {
+      "plural": "videos"
+    }
+  },
+  {
+    "word": "roof",
+    "slug": "roof",
+    "phonetic": "/ruːf/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "屋顶",
+        "definitionEn": "The covering on top of a building.",
+        "exampleEn": "Snow covered the roof of the old house.",
+        "exampleCn": "雪覆盖了老房子的屋顶。"
+      }
+    ],
+    "forms": {
+      "plural": "roofs"
+    }
+  },
+  {
+    "word": "child",
+    "slug": "child",
+    "phonetic": "/tʃaɪld/",
+    "tags": ["zk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "孩子；儿童",
+        "definitionEn": "A young person.",
+        "exampleEn": "Every child in the class received a small gift.",
+        "exampleCn": "班上每个孩子都收到了一份小礼物。"
+      }
+    ],
+    "forms": {
+      "plural": "children"
+    }
+  },
+  {
+    "word": "mouse",
+    "slug": "mouse",
+    "phonetic": "/maʊs/",
+    "tags": ["zk", "gk", "polysemy"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "老鼠",
+        "definitionEn": "A small animal with a long tail.",
+        "exampleEn": "A mouse ran across the kitchen floor.",
+        "exampleCn": "一只老鼠跑过厨房地板。"
+      },
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "鼠标",
+        "definitionEn": "A small device used to control a computer.",
+        "exampleEn": "Click the left button on your mouse.",
+        "exampleCn": "点击鼠标左键。"
+      }
+    ],
+    "forms": {
+      "plural": "mice"
+    }
+  },
+  {
+    "word": "foot",
+    "slug": "foot",
+    "phonetic": "/fʊt/",
+    "tags": ["zk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "脚",
+        "definitionEn": "The part of the body at the end of the leg.",
+        "exampleEn": "My left foot hurts after the long walk.",
+        "exampleCn": "走了很长的路后，我的左脚疼。"
+      }
+    ],
+    "forms": {
+      "plural": "feet"
+    }
+  },
+  {
+    "word": "tooth",
+    "slug": "tooth",
+    "phonetic": "/tuːθ/",
+    "tags": ["zk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "牙齿",
+        "definitionEn": "One of the hard white objects in your mouth.",
+        "exampleEn": "The dentist checked every tooth carefully.",
+        "exampleCn": "牙医仔细检查了每一颗牙齿。"
+      }
+    ],
+    "forms": {
+      "plural": "teeth"
+    }
+  },
+  {
+    "word": "man",
+    "slug": "man",
+    "phonetic": "/mæn/",
+    "tags": ["zk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "男人；男子",
+        "definitionEn": "An adult male person.",
+        "exampleEn": "A man asked me for directions.",
+        "exampleCn": "一个男人向我问路。"
+      }
+    ],
+    "forms": {
+      "plural": "men"
+    }
+  },
+  {
+    "word": "woman",
+    "slug": "woman",
+    "phonetic": "/ˈwʊmən/",
+    "tags": ["zk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "女人；女子",
+        "definitionEn": "An adult female person.",
+        "exampleEn": "The woman next door teaches music.",
+        "exampleCn": "隔壁那位女士教音乐。"
+      }
+    ],
+    "forms": {
+      "plural": "women"
+    }
+  },
+  {
+    "word": "sheep",
+    "slug": "sheep",
+    "phonetic": "/ʃiːp/",
+    "tags": ["zk"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "绵羊",
+        "definitionEn": "A farm animal with thick wool.",
+        "exampleEn": "The farmer keeps sheep on the hill.",
+        "exampleCn": "农夫在山坡上养绵羊。"
+      }
+    ],
+    "forms": {
+      "plural": "sheep"
+    }
+  },
+  {
+    "word": "good",
+    "slug": "good",
+    "phonetic": "/ɡʊd/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "好的；擅长的",
+        "definitionEn": "Of high quality or pleasant.",
+        "exampleEn": "She is good at solving difficult problems.",
+        "exampleCn": "她擅长解决难题。"
+      }
+    ],
+    "forms": {
+      "comparative": "better",
+      "superlative": "best"
+    }
+  },
+  {
+    "word": "bad",
+    "slug": "bad",
+    "phonetic": "/bæd/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "坏的；糟糕的；严重的",
+        "definitionEn": "Not good or pleasant.",
+        "exampleEn": "The weather was bad, so we stayed indoors.",
+        "exampleCn": "天气很糟，所以我们待在室内。"
+      }
+    ],
+    "forms": {
+      "comparative": "worse",
+      "superlative": "worst"
+    }
+  },
+  {
+    "word": "happy",
+    "slug": "happy",
+    "phonetic": "/ˈhæpi/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "快乐的；满意的",
+        "definitionEn": "Feeling or showing pleasure.",
+        "exampleEn": "The children looked happy after the game.",
+        "exampleCn": "比赛结束后，孩子们看起来很开心。"
+      }
+    ],
+    "forms": {
+      "comparative": "happier",
+      "superlative": "happiest"
+    }
+  },
+  {
+    "word": "big",
+    "slug": "big",
+    "phonetic": "/bɪɡ/",
+    "tags": ["zk", "gk"],
+    "senses": [
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "大的；重要的",
+        "definitionEn": "Large in size or important.",
+        "exampleEn": "They live in a big house near the park.",
+        "exampleCn": "他们住在公园附近的一栋大房子里。"
+      }
+    ],
+    "forms": {
+      "comparative": "bigger",
+      "superlative": "biggest"
+    }
+  },
+  {
+    "word": "happiness",
+    "slug": "happiness",
+    "phonetic": "/ˈhæpinəs/",
+    "tags": ["gk", "derived"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "幸福；快乐",
+        "definitionEn": "The feeling of being happy.",
+        "exampleEn": "Small acts of kindness can bring great happiness.",
+        "exampleCn": "小小的善举也能带来巨大的幸福。"
+      }
+    ]
+  },
+  {
+    "word": "bank",
+    "slug": "bank",
+    "phonetic": "/bæŋk/",
+    "tags": ["zk", "gk", "polysemy"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "银行",
+        "definitionEn": "An institution that keeps and lends money.",
+        "exampleEn": "She works at a bank in the city center.",
+        "exampleCn": "她在市中心的一家银行工作。"
+      },
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "河岸",
+        "definitionEn": "The land along the side of a river.",
+        "exampleEn": "We sat on the bank of the river.",
+        "exampleCn": "我们坐在河岸上。"
+      }
+    ],
+    "forms": {
+      "plural": "banks"
+    }
+  },
+  {
+    "word": "light",
+    "slug": "light",
+    "phonetic": "/laɪt/",
+    "tags": ["zk", "gk", "polysemy"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "光；灯",
+        "definitionEn": "The natural energy that makes things visible.",
+        "exampleEn": "The light in the room is too bright.",
+        "exampleCn": "房间里的灯光太亮了。"
+      },
+      {
+        "partOfSpeech": "adj.",
+        "definitionCn": "轻的",
+        "definitionEn": "Not heavy.",
+        "exampleEn": "This bag is light enough to carry.",
+        "exampleCn": "这个包很轻，方便携带。"
+      }
+    ],
+    "forms": {
+      "plural": "lights"
+    }
+  },
+  {
+    "word": "spring",
+    "slug": "spring",
+    "phonetic": "/sprɪŋ/",
+    "tags": ["zk", "gk", "polysemy"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "春天",
+        "definitionEn": "The season between winter and summer.",
+        "exampleEn": "Flowers begin to bloom in spring.",
+        "exampleCn": "花儿在春天开始绽放。"
+      },
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "泉水",
+        "definitionEn": "A place where water comes up from the ground.",
+        "exampleEn": "A cold spring runs behind the house.",
+        "exampleCn": "房子后面流淌着一股清泉。"
+      }
+    ],
+    "forms": {
+      "plural": "springs"
+    }
+  },
+  {
+    "word": "run",
+    "slug": "run",
+    "phonetic": "/rʌn/",
+    "tags": ["zk", "gk", "polysemy"],
+    "senses": [
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "跑；奔跑",
+        "definitionEn": "To move quickly on foot.",
+        "exampleEn": "He runs five kilometers every morning.",
+        "exampleCn": "他每天早上跑五公里。"
+      },
+      {
+        "partOfSpeech": "v.",
+        "definitionCn": "经营；管理",
+        "definitionEn": "To manage or operate a business.",
+        "exampleEn": "She runs a small bookstore near the station.",
+        "exampleCn": "她在车站附近经营一家小书店。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "runs",
+      "past": "ran",
+      "pastParticiple": "run",
+      "presentParticiple": "running"
+    }
+  },
+  {
+    "word": "head",
+    "slug": "head",
+    "phonetic": "/hed/",
+    "tags": ["zk", "gk", "polysemy"],
+    "senses": [
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "头；头部",
+        "definitionEn": "The part of the body above the neck.",
+        "exampleEn": "He hit his head on the low door.",
+        "exampleCn": "他的头撞到了低矮的门上。"
+      },
+      {
+        "partOfSpeech": "n.",
+        "definitionCn": "负责人；领导",
+        "definitionEn": "The person in charge of a group or organization.",
+        "exampleEn": "She is the head of the English department.",
+        "exampleCn": "她是英语系的负责人。"
+      }
+    ],
+    "forms": {
+      "plural": "heads"
+    }
+  },
+  {
+    "word": "take off",
+    "slug": "take-off",
+    "phonetic": "/teɪk ɒf/",
+    "tags": ["zk", "gk", "phrase", "polysemy"],
+    "type": "phrase",
+    "senses": [
+      {
+        "partOfSpeech": "phr. v.",
+        "definitionCn": "脱下（衣服、鞋等）",
+        "definitionEn": "To remove a piece of clothing.",
+        "exampleEn": "Please take off your shoes at the door.",
+        "exampleCn": "请在门口脱鞋。"
+      },
+      {
+        "partOfSpeech": "phr. v.",
+        "definitionCn": "（飞机）起飞",
+        "definitionEn": "To leave the ground and start flying.",
+        "exampleEn": "The plane will take off in ten minutes.",
+        "exampleCn": "飞机将在十分钟后起飞。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "takes off",
+      "past": "took off",
+      "pastParticiple": "taken off",
+      "presentParticiple": "taking off"
+    }
+  },
+  {
+    "word": "look after",
+    "slug": "look-after",
+    "phonetic": "/lʊk ˈɑːftə/",
+    "tags": ["zk", "gk", "phrase"],
+    "type": "phrase",
+    "senses": [
+      {
+        "partOfSpeech": "phr. v.",
+        "definitionCn": "照顾；照看",
+        "definitionEn": "To take care of someone or something.",
+        "exampleEn": "Can you look after my dog this weekend?",
+        "exampleCn": "这个周末你能帮我照看狗吗？"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "looks after",
+      "past": "looked after",
+      "pastParticiple": "looked after",
+      "presentParticiple": "looking after"
+    }
+  },
+  {
+    "word": "give up",
+    "slug": "give-up",
+    "phonetic": "/ɡɪv ʌp/",
+    "tags": ["zk", "gk", "phrase"],
+    "type": "phrase",
+    "senses": [
+      {
+        "partOfSpeech": "phr. v.",
+        "definitionCn": "放弃；认输",
+        "definitionEn": "To stop trying to do something.",
+        "exampleEn": "Never give up when you meet a difficult problem.",
+        "exampleCn": "遇到难题时永远不要放弃。"
+      }
+    ],
+    "forms": {
+      "thirdPerson": "gives up",
+      "past": "gave up",
+      "pastParticiple": "given up",
+      "presentParticiple": "giving up"
+    }
+  },
+  {
+    "word": "in spite of",
+    "slug": "in-spite-of",
+    "phonetic": "/ɪn ˈspaɪt ɒv/",
+    "tags": ["gk", "phrase"],
+    "type": "phrase",
+    "senses": [
+      {
+        "partOfSpeech": "prep. phr.",
+        "definitionCn": "尽管；不顾",
+        "definitionEn": "Without being prevented by something.",
+        "exampleEn": "In spite of the rain, the match continued.",
+        "exampleCn": "尽管下着雨，比赛还是继续进行。"
+      }
+    ]
+  },
+  {
+    "word": "as soon as",
+    "slug": "as-soon-as",
+    "phonetic": "/əz suːn əz/",
+    "tags": ["zk", "gk", "phrase"],
+    "type": "phrase",
+    "senses": [
+      {
+        "partOfSpeech": "conj. phr.",
+        "definitionCn": "一……就……",
+        "definitionEn": "Immediately after something happens.",
+        "exampleEn": "Call me as soon as you arrive.",
+        "exampleCn": "你一到就给我打电话。"
+      }
+    ]
   }
 ]

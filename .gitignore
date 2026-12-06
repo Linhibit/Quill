@@ -26,3 +26,6 @@ yarn-error.log*
 
 # netlify local state
 .netlify/
+
+# generated search/detail data
+/public/data/
