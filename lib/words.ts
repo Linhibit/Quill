@@ -3,7 +3,41 @@ import { FORM_ORDER, TAG_ORDER, sortTags } from './labels';
 import type { Word, WordFormKey, WordSense, WordTag } from './types';
 
 const TAG_SET = new Set<string>(TAG_ORDER);
-const FORM_SET = new Set<string>(FORM_ORDER);
+const VERB_FORM_KEYS: readonly WordFormKey[] = [
+  'thirdPerson',
+  'past',
+  'pastParticiple',
+  'presentParticiple',
+];
+
+/** 变形必须和词性匹配：名词只有复数，动词只有动词形式，形容词/副词只有比较级和最高级。 */
+function allowedFormKeys(senses: readonly WordSense[]): ReadonlySet<WordFormKey> {
+  const allowed = new Set<WordFormKey>();
+
+  for (const sense of senses) {
+    switch (sense.partOfSpeech) {
+      case 'n.':
+        allowed.add('plural');
+        break;
+      case 'v.':
+      case 'aux.':
+      case 'phr. v.':
+        for (const key of VERB_FORM_KEYS) {
+          allowed.add(key);
+        }
+        break;
+      case 'adj.':
+      case 'adv.':
+        allowed.add('comparative');
+        allowed.add('superlative');
+        break;
+      default:
+        break;
+    }
+  }
+
+  return allowed;
+}
 
 /** 展示词条转 URL slug：小写，空格/标点转连字符。 */
 export function toSlug(value: string): string {
@@ -113,9 +147,17 @@ function validateWords(entries: readonly Word[]): void {
     }
 
     if (entry.forms) {
+      const allowedForms = allowedFormKeys(entry.senses);
       for (const [key, value] of Object.entries(entry.forms)) {
-        if (!FORM_SET.has(key)) {
+        if (!FORM_ORDER.includes(key as WordFormKey)) {
           throw new Error(`[data/words.json] "${entry.word}" 含有未知变形字段 "${key}"。`);
+        }
+        if (!allowedForms.has(key as WordFormKey)) {
+          throw new Error(
+            `[data/words.json] "${entry.word}" 的词性 ${entry.senses
+              .map((sense) => sense.partOfSpeech)
+              .join('/')} 不应有 "${key}" 变形。`,
+          );
         }
         if (typeof value !== 'string' || value.trim() === '') {
           throw new Error(`[data/words.json] "${entry.word}" 的 "${key}" 变形为空。`);
